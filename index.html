@@ -83,6 +83,7 @@ header.sc{border-color:var(--line);box-shadow:0 6px 20px rgba(44,38,36,.06)}
 .mnav{position:fixed;inset:76px 0 auto 0;z-index:49;background:var(--act);color:#fff;padding:28px max(4vw,16px) 36px;clip-path:inset(0 0 100% 0);transition:clip-path .55s cubic-bezier(.7,0,.2,1);border-radius:0 0 32px 32px}
 .open .mnav{clip-path:inset(0 0 0 0)}
 .mnav a{display:block;font:800 36px/1.25 var(--hd);text-decoration:none;opacity:0;transform:translateY(20px);transition:.45s cubic-bezier(.2,.8,.2,1)}
+.mnav a[aria-current]{color:var(--yel)}
 .open .mnav a{opacity:1;transform:none}.open .mnav a:nth-child(2){transition-delay:.06s}.open .mnav a:nth-child(3){transition-delay:.12s}.open .mnav a:nth-child(4){transition-delay:.18s}
 @media(max-width:600px){.nav{gap:8px}.brand .w{height:20px!important}.brand .m{height:36px!important}.cartbtn{padding:0 12px}}
 @media(max-width:860px){.links{display:none}.burger{display:block;margin-left:auto}.themebtn{width:44px;height:44px}.cartbtn .lbl{display:none}.brand .w{height:24px}.brand .m{height:42px}}
@@ -637,14 +638,27 @@ function renderCo(){
 /* routing */
 const views=[...document.querySelectorAll('.view')],cur=document.getElementById('curtain');
 let current=null;
-const show=(v,instant)=>{if(v===current)return Promise.resolve();const swap=()=>{views.forEach(x=>x.hidden=x.dataset.view!==v);current=v;document.querySelectorAll('[data-r]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.r===v&&!!a.closest('.links')));if(v==='checkout'){if(step===4)step=1;renderCo()}if(v==='menu')renderMenu(true);if(v==='home')placeLabels();scrollTo(0,0);watch()};
+const show=(v,instant)=>{if(v===current)return Promise.resolve();const swap=()=>{views.forEach(x=>x.hidden=x.dataset.view!==v);current=v;if(v==='checkout'){if(step===4)step=1;renderCo()}if(v==='menu')renderMenu(true);if(v==='home')placeLabels();scrollTo(0,0);watch();spy()};
  if(instant||RM){swap();return Promise.resolve()}
  cur.style.visibility='visible';return cur.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],{duration:420,easing:'cubic-bezier(.7,0,.3,1)',fill:'forwards'}).finished.then(()=>{swap();return cur.animate([{transform:'translateY(0)'},{transform:'translateY(-100%)'}],{duration:480,easing:'cubic-bezier(.7,0,.3,1)',fill:'forwards'}).finished.then(()=>{cur.style.visibility='hidden'})})};
 const route=()=>{const h=location.hash.slice(1);return['menu','checkout'].includes(h)?h:'home'};
+/* Nav active state: route links (Home/Menu) + scroll-spy for in-page sections on Home */
+const SPY=['delivery','soups','more'],navAs=document.querySelectorAll('.links a,.mnav a');
+let spyLock=null,lockT,spyRaf=0;
+const setActive=k=>navAs.forEach(a=>{if((a.dataset.go||a.dataset.r)===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+function spy(){if(spyLock)return;if(current!=='home'){setActive(current);return}
+ const line=innerHeight*.35;let k='home';
+ for(const id of SPY){const r=document.getElementById(id).getBoundingClientRect();if(r.top<=line&&r.bottom>line)k=id}
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4){const r=document.getElementById('more').getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)k='more'}
+ setActive(k)}
+/* While a nav click is smooth-scrolling, keep the clicked item active instead of flickering through sections */
+const lockSpy=k=>{spyLock=k;setActive(k);clearTimeout(lockT);const end=()=>{clearTimeout(lockT);removeEventListener('scrollend',end);spyLock=null;spy()};addEventListener('scrollend',end);lockT=setTimeout(end,1500)};
+addEventListener('scroll',()=>{if(!spyRaf)spyRaf=requestAnimationFrame(()=>{spyRaf=0;spy()})},{passive:true});
+addEventListener('resize',spy,{passive:true});
 window.addEventListener('hashchange',()=>{bag(false);show(route())});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-r],[data-go]');if(!a)return;bag(false);navOpen(false);
  if(a.dataset.cat){cat=a.dataset.cat;renderChips()}
- if(a.dataset.go){e.preventDefault();const go=()=>document.getElementById(a.dataset.go).scrollIntoView({behavior:'smooth'});if(current!=='home'){history.pushState(null,'','#home');show('home').then(go)}else go();return}
+ if(a.dataset.go){e.preventDefault();const go=()=>{lockSpy(a.dataset.go);document.getElementById(a.dataset.go).scrollIntoView({behavior:RM?'auto':'smooth'})};if(current!=='home'){history.pushState(null,'','#home');show('home').then(go)}else go();return}
  if(a.dataset.r===route()){e.preventDefault();if(a.dataset.r==='menu')renderMenu(true);scrollTo({top:0,behavior:'smooth'})}});
 
 const tb=document.getElementById('themeBtn'),rootEl=document.documentElement;
