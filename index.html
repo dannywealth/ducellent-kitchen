@@ -276,6 +276,238 @@ header.sc{border-color:var(--line);box-shadow:0 6px 20px rgba(44,38,36,.06)}
   <div class="pcard rv"><img class="mk" src="img/mark-dark.png" alt=""><p class="hi">Are you hungry?</p><h2 id="promoH">Browse through our food menu</h2><div class="pills" id="pills"></div></div>
   <div class="all rv"><a class="btn btn-red" href="#menu" data-r="menu" style="min-width:240px">View all dishes</a></div>
 </div></section>
+<!-- Features -->
+<style>
+.fx{--fx-ease:cubic-bezier(.65,0,.35,1);padding:30px 0 40px;background:var(--paper);overflow:hidden;--po:.35;--pm:linear-gradient(#000,transparent 45%,transparent 70%,#000)}
+.fx .wrap{position:relative;z-index:1}
+.fx:not(.on) *{animation-play-state:paused!important}
+.fx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px}
+.fx-card{position:relative;height:451px;border:1px solid var(--line);border-radius:28px;background:var(--card);box-shadow:var(--sh);overflow:hidden}
+.fx-card.rv{transition:opacity .7s ease calc(var(--i)*80ms),transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--i)*80ms),translate .25s ease-out}
+.fx-card:hover{translate:0 -6px}
+.fx-copy{position:absolute;inset:auto 20px 19px}
+.fx-ico{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:#fff;margin-bottom:10px}
+.fx-ico svg{width:18px;height:18px}
+.fx-copy h3{font-size:24px;line-height:28px;margin:0 0 6px}
+.fx-copy p{margin:0;color:var(--mute);min-height:50px}
+.fx-art{position:absolute;top:0;left:50%;width:331px;height:300px;margin-left:-165.5px}
+.fx-art>*,.fx-at{position:absolute}
+.fx-line{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* 1 dishes */
+.fx-dish{display:flex;align-items:center;gap:13px;width:172px;height:76px;padding:6px;overflow:hidden;border:1px solid #ffffffbf;border-radius:16px;background:linear-gradient(135deg,light-dark(#ffffff8f,#ffffffd9),light-dark(#ffffff2e,#ffffff99) 55%,light-dark(#ffffff57,#ffffffb8));-webkit-backdrop-filter:blur(8px) saturate(1.5);backdrop-filter:blur(8px) saturate(1.5);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 8px #ffffff59,0 10px 24px #2c262433;color:#2c2624;font-size:28px;font-weight:600;rotate:var(--r);animation:fx-deal 6s var(--fx-ease) infinite;animation-delay:var(--d)}
+.fx-pic{width:92px;height:62px;border-radius:10px;box-shadow:0 0 0 1px #ffffffa6;overflow:hidden;flex:none}
+.fx-pic img{display:block;width:100%;height:100%;object-fit:cover;animation:fx-zoom 6s ease-in-out infinite;animation-delay:var(--d)}
+.fx-blob{border-radius:50%;animation:fx-float 7s ease-in-out infinite alternate}
+.fx-dish .fx-glare{position:absolute;width:30px;animation-delay:var(--d)}
+.fx-roll{display:flex;height:34px;line-height:34px;overflow:hidden}
+.fx-roll i{font-style:normal;display:block;animation:fx-roll 6s var(--fx-ease) infinite;animation-delay:var(--d)}
+.fx-roll b{display:block;font-weight:600}
+
+/* 2 family */
+.fx-face{width:104px;height:104px;margin:-52px;border-radius:50%;background:#fff;padding:6px;box-shadow:0 3px 12px #1414321f;animation:fx-breathe 5s var(--fx-ease) infinite}
+.fx-face.fx-main{width:118px;height:118px;margin:-59px;animation-name:fx-pulse}
+.fx-face span{display:block;position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden}
+.fx-face img{position:absolute;width:var(--w);height:auto;aspect-ratio:1;left:var(--l);top:var(--t);max-width:none;animation:fx-look 6s ease-in-out infinite;animation-delay:var(--d)}
+
+/* 3 gift card */
+.fx-gift{border:0;background:#D2341A;color:#fff;text-align:center;box-shadow:0 2px 4px #0003;transform-origin:50% 40px}
+.fx-gift:hover{box-shadow:0 2px 4px #0003,0 16px 36px #d2341a4d}
+.fx-gift>*{position:absolute}
+.fx-hole{top:19px;left:50%;margin-left:-86px}
+.fx-gift p{margin:0;left:0;right:0;color:#fff}
+.fx-mark{width:300px;height:334px;right:-46px;bottom:-74px;--bag:#de472d;--letter:#d2341a;transform-origin:50% 60%;animation:fx-sway 9s ease-in-out infinite}
+.fx-qr{top:171px;left:50%;width:114px;height:114px;margin-left:-57px}
+.fx-scan{top:163px;left:50%;width:138px;height:36px;margin-left:-69px;border-bottom:2px solid #fff;background:linear-gradient(#fff0,#ffffff40);animation:fx-scan 4s var(--fx-ease) infinite}
+.fx-shine{inset:-20% auto -20% 0;width:90px;background:linear-gradient(90deg,#fff0,#ffffff38,#fff0);animation:fx-shine 6s ease-in-out infinite}
+.fx-brand{display:flex;align-items:center;justify-content:center;gap:7px}
+
+/* 4 glass sliders over a photo */
+.fx-plate{left:34px;top:28px;width:263px;height:244px;border-radius:24px;overflow:hidden;background:url(img/features/jollof-fish.jpg) center/cover;box-shadow:0 14px 28px #14143224}
+.fx-glass{left:14px;right:14px;bottom:14px;height:152px;border-radius:18px;overflow:hidden;border:1px solid #ffffff8c;background:linear-gradient(135deg,#ffffff6b,#ffffff24 55%,#ffffff3d);-webkit-backdrop-filter:blur(9px) saturate(1.5);backdrop-filter:blur(9px) saturate(1.5);box-shadow:inset 0 1px 0 #ffffffd9,inset 0 -1px 8px #ffffff4d,0 8px 22px #0000003d}
+.fx-tint{left:10px;top:10px;bottom:10px;width:90px;border-radius:11px;border:1px solid #ffffff80;background:linear-gradient(160deg,#ed4024e0,#d2341ab3);box-shadow:inset 0 1px 0 #ffffffa6}
+.fx-track{top:12px;width:8px;height:106px;border-radius:9px;background:#ffffffb3;box-shadow:inset 0 1px 2px #0003}
+.fx-knob{left:-10px;top:0;width:28px;height:28px;border-radius:50%;border:1px solid #fff;background:radial-gradient(circle at 35% 25%,#fff 0 18%,#ffffffd9 45%,#ffeec2e6);box-shadow:0 3px 8px #5a140873,inset 0 -3px 5px #ffc92873;animation:var(--k) 7s var(--fx-ease) infinite}
+.fx-bar{bottom:12px;width:20px;height:124px;border-radius:6px;border:1px solid #ffffffb3;background:linear-gradient(#ffffffd9,#ffffff66);transform-origin:bottom;animation:var(--k) 7s var(--fx-ease) infinite}
+.fx-glare{inset:-10% auto -10% 0;width:46px;background:linear-gradient(90deg,#fff0,#ffffff73,#fff0);animation:fx-glare 7s ease-in-out infinite}
+
+/* 5 ticket */
+.fx-tick{left:47px;top:74px;width:237px;height:170px;border-radius:16px;background:var(--yel);color:var(--char);box-shadow:0 4px 16px #c9950047;animation:fx-tilt 6s ease-in-out infinite}
+.fx-tick .fx-brand{--bag:#2c2624;--letter:#ffc928;left:14px;top:10px;gap:5px}
+.fx-stop{top:41px;font-size:13px;line-height:18px}
+.fx-stop b{display:block;font-size:33px;font-weight:500;line-height:33px;letter-spacing:-.02em}
+.fx-road{left:88px;top:58px;width:62px;height:32px;overflow:hidden}
+.fx-bike{left:16px;top:0;width:31px;height:27px;animation:fx-ride 4s var(--fx-ease) infinite}
+.fx-road::after{content:"";position:absolute;inset:auto 17px 3px;height:2px;background:repeating-linear-gradient(90deg,#2c2624 0 8px,#2c262400 8px 12px);animation:fx-road .5s linear infinite}
+.fx-tear{left:14px;right:14px;top:123px;border-top:1px dashed #a87a00}
+.fx-notch{top:110px;width:27px;height:27px;border-radius:50%;background:var(--card)}
+.fx-code{left:25px;top:136px;width:187px;height:22px}
+.fx-beam{left:25px;top:131px;width:2px;height:32px;border-radius:2px;background:var(--red);box-shadow:0 0 8px 2px #ed402480;animation:fx-beam 4s var(--fx-ease) infinite}
+
+/* 6 bubbles */
+.fx-dot{left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s)/-2);border-radius:50%;background:var(--c);animation:fx-float var(--t,6s) ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.fx-food{padding:4px;background:#fff;box-shadow:0 2px 5px #2c26241f,0 9px 20px #2c262433}
+.fx-food span{display:block;height:100%;border-radius:50%;overflow:hidden}
+.fx-food img{display:block;width:100%;height:100%;object-fit:cover;animation:fx-zoom 8s ease-in-out infinite;animation-delay:var(--d)}
+.fx-spice{display:grid;place-items:center;box-shadow:0 2px 6px #2c262429}
+.fx-spice svg{width:66%;height:66%;animation:fx-wiggle 5s ease-in-out infinite;animation-delay:var(--d)}
+
+@keyframes fx-deal{0%,70%,100%{transform:none}35%{transform:translate(var(--mx),-7px) rotate(var(--mr))}}
+@keyframes fx-roll{0%,25%,100%{transform:none}33%,85%{transform:translateY(-34px)}}
+@keyframes fx-breathe{0%,100%{transform:none}50%{transform:translate(var(--mx),var(--my))}}
+@keyframes fx-pulse{50%{transform:scale(1.05)}}
+@keyframes fx-zoom{50%{transform:scale(1.12)}}
+@keyframes fx-look{50%{transform:scale(1.06) rotate(1.5deg)}}
+@keyframes fx-glare{0%,50%{transform:translateX(-90px) skewX(-18deg)}80%,100%{transform:translateX(320px) skewX(-18deg)}}
+@keyframes fx-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg) scale(1.04)}}
+@keyframes fx-scan{0%,100%{transform:translateY(-22px)}50%{transform:translateY(92px)}}
+@keyframes fx-shine{0%,45%{transform:translateX(-160px) skewX(-18deg)}85%,100%{transform:translateX(560px) skewX(-18deg)}}
+@keyframes fx-ka{0%,100%{transform:translateY(74px)}30%,45%{transform:translateY(16px)}70%{transform:translateY(48px)}}
+@keyframes fx-kb{0%,100%{transform:translateY(20px)}30%,45%{transform:translateY(70px)}70%{transform:translateY(5px)}}
+@keyframes fx-b1{0%,100%{transform:scaleY(.87)}30%,45%{transform:scaleY(.5)}70%{transform:scaleY(.72)}}
+@keyframes fx-b2{0%,100%{transform:scaleY(1)}30%,45%{transform:scaleY(.72)}70%{transform:scaleY(.45)}}
+@keyframes fx-b3{0%,100%{transform:scaleY(.38)}30%,45%{transform:scaleY(.92)}70%{transform:scaleY(.6)}}
+@keyframes fx-b4{0%,100%{transform:scaleY(.65)}30%,45%{transform:scaleY(1)}70%{transform:scaleY(.86)}}
+@keyframes fx-tilt{0%,100%{transform:rotate(-1.5deg)}50%{transform:translateY(-6px) rotate(1.5deg)}}
+@keyframes fx-ride{0%{transform:translateX(-50px)}30%,68%{transform:none}100%{transform:translateX(50px)}}
+@keyframes fx-road{to{transform:translateX(-12px)}}
+@keyframes fx-beam{0%,100%{transform:none}50%{transform:translateX(185px)}}
+@keyframes fx-float{from{transform:translate(-3px,6px)}to{transform:translate(4px,-8px)}}
+@keyframes fx-wiggle{0%,60%,100%{transform:none}70%{transform:rotate(-10deg) scale(1.08)}82%{transform:rotate(8deg)}}
+
+@media(max-width:860px){.fx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:600px){.fx .crack{display:none}.fx-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.fx-scan,.fx-shine,.fx-beam,.fx-glare{display:none}.fx-k1{top:74px}.fx-k2{top:20px}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="fx-logo" viewBox="0 0 226 252"><path d="M93.2 1.9L89.1 2.8L81.8 5.1L77.5 7.1L69.2 12.8L64.0 18.6L56.8 21.2L53.4 23.0L49.9 25.3L45.2 30.7L41.8 37.2L37.1 44.6L34.7 51.1L34.7 61.0L34.1 62.7L30.8 64.1L16.2 67.8L13.5 69.0L9.3 71.8L5.5 76.0L3.0 80.5L2.2 84.0L2.3 91.0L3.0 95.4L6.3 106.0L7.0 109.6L8.6 115.0L8.9 117.8L12.2 128.1L13.1 132.3L14.6 137.0L14.9 139.7L18.5 152.0L19.3 156.0L20.4 159.0L20.9 161.8L24.2 173.1L27.0 184.6L30.2 195.1L32.9 206.8L36.1 217.3L39.0 229.6L41.0 236.5L43.9 241.6L48.4 246.1L52.1 248.3L57.2 250.1L63.8 250.1L101.2 239.9L108.8 238.1L121.0 234.5L138.8 230.1L143.0 228.6L153.8 226.1L165.1 222.7L198.7 214.0L205.8 212.1L212.2 209.8L215.3 207.8L216.8 206.3L220.0 202.6L222.0 198.6L222.7 195.0L222.6 187.0L222.1 184.2L217.9 169.8L216.0 161.4L212.5 150.0L210.0 139.4L206.0 124.4L204.8 120.9L204.1 117.2L202.0 109.5L200.7 105.9L198.0 94.5L194.8 83.9L192.1 72.2L190.7 68.0L190.1 65.1L186.6 53.0L186.0 49.4L184.2 43.2L181.9 38.7L179.1 35.4L175.9 32.5L173.5 31.0L169.0 29.4L160.0 29.3L149.9 32.2L148.4 32.0L147.6 30.9L147.4 30.0L148.3 25.0L148.3 19.0L147.8 16.8L144.7 10.8L140.4 7.1L137.1 5.3L132.0 3.7L127.8 2.9L123.1 2.9L116.0 3.6L106.0 1.7zM113.2 86.9L111.1 88.5L110.8 90.9L111.3 92.0L112.0 92.5L113.0 92.8L115.0 92.5L116.3 91.8L117.0 90.5L117.2 89.1L116.6 88.0L115.5 87.0zM94.2 90.8L92.8 92.2L92.9 94.8L93.8 95.7L95.1 96.2L97.3 95.8L99.1 93.8L99.2 92.2L98.8 91.7L97.0 90.6zM105.2 105.9L96.5 107.0L83.1 110.8L82.6 111.2L82.4 112.0L83.0 115.6L84.2 119.1L87.0 131.4L92.4 150.0L93.0 153.8L94.3 157.1L99.0 175.6L99.9 177.8L101.0 178.4L103.0 178.4L113.0 175.6L118.6 174.0L123.4 171.9L127.1 169.6L131.3 165.8L134.1 161.8L136.2 156.9L138.0 149.4L138.0 143.6L136.1 133.2L134.6 129.9L133.8 126.8L131.9 122.6L127.5 116.0L124.1 112.4L119.5 109.0L113.9 106.8z" fill="var(--letter,#fff)"/><path d="M93.2 1.9L89.1 2.8L81.8 5.1L77.5 7.1L69.2 12.8L64.0 18.6L56.8 21.2L53.4 23.0L49.9 25.3L45.2 30.7L41.8 37.2L37.1 44.6L34.7 51.1L34.7 61.0L34.1 62.7L30.8 64.1L16.2 67.8L13.5 69.0L9.3 71.8L5.5 76.0L3.0 80.5L2.2 84.0L2.3 91.0L3.0 95.4L6.3 106.0L7.0 109.6L8.6 115.0L8.9 117.8L12.2 128.1L13.1 132.3L14.6 137.0L14.9 139.7L18.5 152.0L19.3 156.0L20.4 159.0L20.9 161.8L24.2 173.1L27.0 184.6L30.2 195.1L32.9 206.8L36.1 217.3L39.0 229.6L41.0 236.5L43.9 241.6L48.4 246.1L52.1 248.3L57.2 250.1L63.8 250.1L101.2 239.9L108.8 238.1L121.0 234.5L138.8 230.1L143.0 228.6L153.8 226.1L165.1 222.7L198.7 214.0L205.8 212.1L212.2 209.8L215.3 207.8L216.8 206.3L220.0 202.6L222.0 198.6L222.7 195.0L222.6 187.0L222.1 184.2L217.9 169.8L216.0 161.4L212.5 150.0L210.0 139.4L206.0 124.4L204.8 120.9L204.1 117.2L202.0 109.5L200.7 105.9L198.0 94.5L194.8 83.9L192.1 72.2L190.7 68.0L190.1 65.1L186.6 53.0L186.0 49.4L184.2 43.2L181.9 38.7L179.1 35.4L175.9 32.5L173.5 31.0L169.0 29.4L160.0 29.3L149.9 32.2L148.4 32.0L147.6 30.9L147.4 30.0L148.3 25.0L148.3 19.0L147.8 16.8L144.7 10.8L140.4 7.1L137.1 5.3L132.0 3.7L127.8 2.9L123.1 2.9L116.0 3.6L106.0 1.7zM95.4 5.0L98.0 4.6L103.0 4.6L110.9 6.7L116.8 9.6L123.0 14.4L123.2 13.2L120.7 8.9L119.9 7.0L120.2 6.8L123.0 6.4L126.0 6.6L134.9 8.7L137.5 10.0L139.8 11.6L142.1 14.3L144.4 19.0L144.6 21.0L144.4 26.0L142.8 31.0L143.0 32.5L144.3 35.1L144.4 37.9L142.7 40.1L139.8 42.2L132.0 44.5L129.0 44.7L127.2 44.2L126.8 43.0L126.9 36.0L128.0 30.7L128.1 29.1L127.8 28.7L126.9 29.2L124.8 34.1L122.9 43.0L122.2 44.8L121.8 45.0L114.0 44.7L109.2 45.1L108.4 44.0L108.3 43.0L108.5 39.0L108.0 33.2L107.0 31.0L106.1 33.0L105.6 40.0L104.1 44.7L102.5 46.0L96.7 47.1L87.0 50.6L84.0 50.4L78.6 47.9L75.4 46.0L73.0 43.5L70.5 39.9L68.0 34.5L66.0 31.6L65.8 35.0L66.7 39.9L67.3 41.2L69.2 44.3L71.1 46.5L74.9 49.6L78.7 51.9L79.2 53.0L78.7 54.1L71.8 58.1L67.0 59.7L63.0 60.7L58.0 60.5L55.8 59.8L53.2 58.3L49.7 54.8L46.7 50.8L45.4 46.0L45.4 41.0L46.6 37.1L49.4 32.9L53.5 29.0L60.1 24.5L65.5 22.0L72.6 15.1L78.5 11.0L88.0 6.6zM41.5 46.0L42.0 45.6L42.6 45.9L43.6 47.1L47.2 55.2L48.8 57.8L50.8 59.7L54.3 62.1L57.2 63.1L62.3 64.1L63.5 65.1L63.8 68.0L63.6 70.0L62.6 71.1L60.8 72.2L57.0 72.8L54.1 72.4L49.2 69.2L46.3 68.1L43.1 66.4L40.4 64.0L38.5 60.0L38.4 56.0L40.8 47.2zM109.3 80.9L114.0 80.3L122.0 80.1L132.0 80.4L140.9 82.6L145.6 84.9L149.0 87.5L152.6 90.8L156.7 96.9L158.3 101.1L160.5 109.0L160.8 113.9L161.4 116.0L161.6 124.0L160.8 131.0L160.5 139.0L158.1 154.9L155.7 163.0L152.0 170.6L149.8 173.4L145.5 177.9L138.5 183.0L124.9 190.4L119.2 192.9L112.9 196.4L111.2 196.9L105.7 200.1L103.5 201.0L101.0 202.6L95.8 204.1L89.0 204.7L85.8 203.9L83.1 202.5L81.5 201.0L79.5 197.9L76.0 184.5L73.6 177.0L72.0 169.3L68.5 158.0L64.0 139.4L62.9 136.8L59.9 124.7L56.6 114.0L54.8 105.9L54.7 104.0L55.4 100.0L57.1 96.6L58.6 95.1L62.2 92.8L70.0 90.5L74.6 90.0L77.1 88.7L98.2 82.9L104.0 82.2zM113.2 86.9L111.1 88.5L110.8 90.9L111.3 92.0L112.0 92.5L113.0 92.8L115.0 92.5L116.3 91.8L117.0 90.5L117.2 89.1L116.6 88.0L115.5 87.0zM94.2 90.8L92.8 92.2L92.9 94.8L93.8 95.7L95.1 96.2L97.3 95.8L99.1 93.8L99.2 92.2L98.8 91.7L97.0 90.6zM105.2 105.9L96.5 107.0L83.1 110.8L82.6 111.2L82.4 112.0L83.0 115.6L84.2 119.1L87.0 131.4L92.4 150.0L93.0 153.8L94.3 157.1L99.0 175.6L99.9 177.8L101.0 178.4L103.0 178.4L113.0 175.6L118.6 174.0L123.4 171.9L127.1 169.6L131.3 165.8L134.1 161.8L136.2 156.9L138.0 149.4L138.0 143.6L136.1 133.2L134.6 129.9L133.8 126.8L131.9 122.6L127.5 116.0L124.1 112.4L119.5 109.0L113.9 106.8z" fill="var(--bag,#ffc72c)" fill-rule="evenodd"/></symbol>
+  <symbol id="fx-word" viewBox="0 0 339 81"><path d="M192.0 0.7L188.4 2.0L187.1 3.7L185.5 14.0L185.3 20.0L184.5 25.0L184.5 31.0L184.5 44.0L185.3 49.0L185.5 53.0L187.8 62.8L189.7 66.9L192.9 71.7L195.1 73.4L197.0 73.8L199.2 72.8L201.0 71.5L202.4 69.9L202.7 69.0L202.5 68.1L199.7 63.8L197.4 57.0L196.6 51.0L196.5 44.0L197.2 39.0L197.4 35.0L198.0 32.5L198.9 25.2L200.7 18.0L204.0 6.8L204.3 4.1L204.0 3.4L202.9 2.6L200.0 1.4L195.0 0.6zM216.1 0.8L213.1 1.6L212.0 2.4L211.2 3.9L210.3 9.0L210.2 12.0L209.4 16.0L209.4 20.0L208.5 28.0L208.5 44.0L209.3 49.0L209.4 52.0L211.9 62.8L214.1 67.4L216.9 71.6L219.1 73.4L221.0 73.8L223.3 72.9L225.5 71.0L227.1 69.0L223.7 63.8L222.3 60.0L221.4 56.0L220.7 51.0L220.5 45.0L221.2 40.0L221.5 35.0L223.0 25.6L224.7 18.1L227.9 7.3L228.4 4.1L227.6 3.0L224.0 1.4L219.0 0.6zM30.1 2.0L23.0 2.8L19.1 3.7L12.2 6.8L9.7 8.2L6.4 11.0L3.8 14.2L3.0 15.6L2.9 16.8L4.0 19.6L6.2 23.2L10.8 27.8L12.4 29.1L13.1 29.2L14.2 28.8L19.2 22.6L22.7 20.1L28.1 17.7L33.0 16.6L37.0 16.6L41.9 17.7L43.9 18.6L48.5 21.0L52.6 25.0L54.0 27.6L54.8 31.0L54.7 39.0L53.2 46.8L49.9 53.4L47.0 57.5L43.3 60.9L40.8 62.3L39.1 62.6L38.0 61.4L37.6 59.0L37.6 48.0L38.4 39.0L38.5 30.0L38.3 27.2L37.8 26.8L35.0 26.6L30.2 26.9L27.2 27.7L26.0 28.5L25.2 30.0L25.6 53.0L26.4 59.0L26.5 65.0L27.4 69.0L27.7 73.0L28.6 76.0L29.3 77.1L31.0 77.5L32.9 77.2L40.8 74.2L46.4 70.9L51.1 66.6L53.9 63.4L58.4 56.8L62.2 47.8L64.3 40.0L64.4 28.0L63.2 23.2L60.0 16.4L58.5 14.1L55.0 10.4L52.8 8.6L45.8 4.7L42.9 3.7L39.8 2.8L34.1 2.1zM311.2 2.8L309.7 4.1L308.4 12.9L307.9 13.4L307.0 13.6L302.2 13.9L300.7 15.2L299.8 21.0L299.9 22.8L301.0 23.4L306.5 24.0L307.3 25.1L307.1 40.0L307.9 51.8L309.7 59.9L312.9 67.7L316.2 72.3L318.1 73.5L320.0 73.7L322.8 72.3L325.2 69.8L325.3 68.2L324.1 66.3L320.7 59.9L319.8 56.0L319.1 48.0L319.8 35.1L321.7 25.1L322.2 24.6L323.0 24.4L333.0 24.3L334.6 24.0L336.0 21.7L336.9 18.3L337.4 14.1L336.9 13.5L336.0 13.3L327.0 13.3L325.5 12.8L325.4 11.0L327.1 5.0L325.9 3.7L322.0 2.7zM269.1 21.7L266.2 22.8L265.8 24.0L265.9 55.0L266.4 72.0L266.9 73.6L268.1 74.4L271.0 74.7L275.0 74.5L276.0 73.6L276.9 65.0L276.9 59.2L277.8 55.1L280.7 47.1L282.1 44.6L283.5 43.0L284.1 42.6L286.0 42.4L287.4 43.1L288.9 47.8L289.5 54.0L289.9 66.0L290.8 69.8L292.0 70.4L297.0 70.5L298.6 70.1L299.5 68.9L300.2 64.0L300.5 52.0L300.1 37.1L299.2 32.2L297.0 27.4L295.4 25.2L292.8 23.8L289.0 23.6L285.0 25.5L280.0 30.3L279.6 29.0L280.4 26.0L280.4 23.0L280.3 22.1L279.8 21.7L276.0 21.3zM80.2 26.0L75.6 27.0L73.5 28.0L72.4 29.1L71.5 37.0L71.4 48.0L72.1 58.0L73.8 65.8L77.0 71.5L78.6 73.0L80.0 73.7L83.0 74.0L85.0 73.8L86.9 73.3L88.8 72.2L92.7 68.2L93.9 67.5L94.3 68.0L94.3 69.0L93.7 72.0L94.2 73.2L99.0 73.8L106.4 73.0L107.8 72.2L108.2 71.0L107.9 58.9L107.3 53.0L107.2 48.0L106.5 43.0L106.3 31.1L105.3 30.1L104.0 29.6L98.0 29.6L96.5 30.2L96.2 31.0L95.2 44.9L94.3 49.9L92.3 55.9L90.6 59.0L89.7 60.1L87.8 61.2L86.5 61.0L86.0 60.6L84.9 58.8L84.1 52.0L85.0 27.7L84.7 27.0L83.3 26.1zM139.2 28.9L134.0 29.7L129.0 31.3L124.2 33.6L122.5 35.0L118.1 39.6L116.2 42.8L114.3 48.0L113.5 53.0L113.6 56.0L114.7 60.9L116.6 64.9L119.4 68.0L122.6 70.9L127.2 73.1L130.0 73.8L135.0 73.9L138.8 73.2L140.8 72.3L143.0 70.5L144.0 68.8L143.9 65.8L143.3 64.2L142.0 63.7L137.0 63.8L133.5 63.0L131.6 61.9L130.7 60.8L129.6 58.9L128.6 56.0L128.5 54.0L128.9 52.4L130.1 49.7L132.4 46.9L135.3 44.9L138.4 44.0L143.0 43.7L144.0 42.6L144.1 36.2L143.2 32.2L142.3 30.2L141.3 29.1zM165.0 31.7L161.7 33.1L157.7 36.2L154.5 40.1L152.0 44.5L150.9 47.2L149.4 55.0L149.5 60.0L150.2 63.0L151.4 66.0L153.0 68.5L156.2 71.4L159.3 73.1L163.0 73.9L168.0 73.9L171.6 73.0L175.5 71.0L177.2 69.8L177.4 69.0L177.3 67.1L176.5 65.1L175.9 64.6L175.0 64.5L171.0 64.7L168.1 64.3L165.3 62.2L164.1 60.4L163.7 59.0L164.3 57.9L175.8 55.1L178.1 53.7L179.3 49.0L179.2 41.2L177.0 36.5L173.7 32.9L170.0 31.3L167.0 31.3zM247.1 31.8L243.7 33.2L240.4 35.9L237.1 39.6L234.9 43.3L232.7 49.1L231.8 53.1L231.5 56.0L231.8 60.8L232.7 63.9L235.1 68.3L237.6 70.9L241.4 73.0L245.0 73.9L250.0 73.9L253.7 73.0L257.8 71.1L259.3 69.8L259.6 69.0L259.5 67.0L258.6 65.0L257.0 64.5L253.0 64.7L250.3 64.1L248.4 63.0L247.5 62.0L246.0 59.0L247.1 57.7L258.5 55.0L260.2 53.8L261.4 49.0L261.3 41.1L259.1 36.3L255.8 32.7L252.0 31.3L249.0 31.3zM166.7 41.2L168.0 40.6L169.9 40.6L171.1 41.4L171.5 43.0L171.5 47.0L171.1 48.7L167.6 50.0L164.0 50.7L163.2 50.4L162.8 49.9L162.9 47.2L164.0 44.5L165.6 42.2zM249.4 40.9L251.0 40.5L252.8 40.8L253.2 41.2L253.8 43.0L253.8 47.0L253.6 48.0L252.8 49.1L249.0 50.2L247.0 50.7L246.0 50.6L245.0 50.0L245.4 47.0L246.5 44.1L247.7 42.2z" fill="currentColor" fill-rule="evenodd"/></symbol>
+</svg>
+<svg class="edge" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 L0 40.0 L9 42.0 L19 39.3 L25 38.2 L32 28.3 L43 24.1 L52 40.4 L67 38.6 L80 37.2 L99 32.1 L116 30.2 L137 29.0 L148 33.7 L171 33.8 L182 41.4 L206 38.9 L217 38.0 L236 47.5 L253 46.2 L268 51.0 L274 46.7 L292 51.0 L311 51.0 L329 51.0 L347 37.1 L358 32.4 L378 24.3 L400 27.7 L419 25.5 L443 25.6 L457 25.4 L470 29.0 L478 30.0 L502 29.0 L517 24.5 L538 27.3 L549 26.3 L565 27.4 L582 15.2 L606 17.6 L615 12.0 L624 12.0 L645 15.7 L660 12.0 L670 15.5 L693 12.0 L718 12.0 L730 12.0 L751 19.8 L758 21.5 L765 16.4 L783 16.3 L806 14.5 L820 22.7 L835 26.4 L859 32.0 L879 33.7 L903 29.8 L923 25.8 L941 18.7 L954 15.8 L976 16.9 L995 19.7 L1014 12.0 L1023 12.0 L1047 15.7 L1062 16.8 L1077 18.2 L1090 17.0 L1098 13.1 L1108 13.8 L1133 16.4 L1146 17.5 L1152 24.9 L1164 32.2 L1171 30.5 L1178 27.6 L1201 16.4 L1218 22.2 L1224 15.8 L1246 12.0 L1271 12.2 L1293 15.4 L1316 14.4 L1328 18.1 L1343 26.8 L1355 30.4 L1375 25.1 L1383 24.2 L1395 31.6 L1415 34.8 L1427 32.6 L1440 32.6 L1440 60 Z" fill="var(--paper)"/></svg>
+<section class="fx pat" id="features" aria-labelledby="featH"><svg class="crack" viewBox="0 0 200 145" style="right:-40px;top:10px" aria-hidden="true"><use href="#crk"/></svg><svg class="crack" viewBox="0 0 200 145" style="left:-60px;bottom:30px;transform:rotate(190deg)" aria-hidden="true"><use href="#crk"/></svg><div class="wrap">
+  <div class="head rv"><div><p class="eyebrow">Features</p><h2 id="featH">Eat well everywhere</h2><p>Enjoy a hot meal on every busy day with Ducellent Kitchen and forget about expensive takeout bills at month end.</p></div></div>
+  <div class="fx-grid">
+    <article class="rv fx-card" style="--i:0">
+      <div class="fx-art" id="fx-dishes" aria-hidden="true"></div>
+      <div class="fx-copy">
+        <span class="fx-ico" style="background:#D2341A"><svg class="fx-line" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4zM9 10V7a3 3 0 0 1 6 0v3"/></svg></span>
+        <h3>Multiple Kitchens</h3><p>With Ducellent Kitchen order several menus in one basket.</p>
+      </div>
+    </article>
+
+    <article class="rv fx-card" style="--i:1">
+      <div class="fx-art" id="fx-family" aria-hidden="true"></div>
+      <div class="fx-copy">
+        <span class="fx-ico" style="background:var(--yel);color:var(--char)"><svg class="fx-line" viewBox="0 0 24 24"><path d="M12 20S3.5 15 3.5 9A4.6 4.6 0 0 1 12 6.6 4.6 4.6 0 0 1 20.500 9c0 6-8.500 11-8.500 11z"/></svg></span>
+        <h3>Group Orders for Family</h3><p>Share a basket with family for an easier dinner time.</p>
+      </div>
+    </article>
+
+    <article class="rv fx-card fx-gift" style="--i:2">
+      <svg class="fx-mark" viewBox="0 0 226 252" aria-hidden="true"><use href="#fx-logo"/></svg>
+      <svg class="fx-hole" width="172" height="50" viewBox="0 0 172 50" aria-hidden="true"><defs><path id="fx-h" d="M12 26H56C62 26 62 22 63 19a24 24 0 0 1 46 0c1 3 1 7 7 7h44a11.500 11.500 0 0 1 0 23H12a11.500 11.500 0 0 1 0-23z"/><clipPath id="fx-hc"><use href="#fx-h"/></clipPath></defs><use href="#fx-h" fill="rgba(44,38,36,.22)"/><g clip-path="url(#fx-hc)"><use href="#fx-h" y="2.500" fill="var(--paper)"/></g></svg>
+      <p style="top:84px">Ducellent Kitchen Gift Card</p>
+      <svg class="fx-qr" id="fx-qr" viewBox="0 0 25 25" role="img" aria-label="Illustrated QR code"></svg>
+      <div class="fx-scan" aria-hidden="true"></div>
+      <p style="top:301px">Scan the QR code to redeem</p>
+      <div class="fx-brand" style="left:0;right:0;bottom:21px"><svg width="29" height="32" aria-hidden="true"><use href="#fx-logo"/></svg><svg width="100" height="24" role="img" aria-label="Ducellent Kitchen"><use href="#fx-word"/></svg></div>
+      <div class="fx-shine" aria-hidden="true"></div>
+    </article>
+
+    <article class="rv fx-card" style="--i:3">
+      <div class="fx-art" aria-hidden="true">
+        <div class="fx-plate">
+          <div class="fx-at fx-glass">
+            <div class="fx-at fx-tint">
+              <div class="fx-at fx-track" style="left:23px"><div class="fx-at fx-knob fx-k1" style="--k:fx-ka"></div></div>
+              <div class="fx-at fx-track" style="left:57px"><div class="fx-at fx-knob fx-k2" style="--k:fx-kb"></div></div>
+            </div>
+            <div class="fx-at fx-bar" style="left:112px;--k:fx-b1"></div><div class="fx-at fx-bar" style="left:141px;--k:fx-b2"></div><div class="fx-at fx-bar" style="left:170px;--k:fx-b3"></div><div class="fx-at fx-bar" style="left:199px;--k:fx-b4"></div>
+            <div class="fx-at fx-glare"></div>
+          </div>
+        </div>
+      </div>
+      <div class="fx-copy">
+        <span class="fx-ico" style="background:var(--char);color:var(--yel)"><svg class="fx-line" viewBox="0 0 24 24"><circle cx="7" cy="8" r="2.500"/><path d="M13 8h7M4 16h7"/><circle cx="17" cy="16" r="2.500"/></svg></span>
+        <h3>Customize Your Meal</h3><p>Set the spice and portion that fit your budget and taste.</p>
+      </div>
+    </article>
+
+    <article class="rv fx-card" style="--i:4">
+      <div class="fx-art">
+        <div class="fx-tick">
+          <div class="fx-at fx-brand"><svg width="20" height="22" aria-hidden="true"><use href="#fx-logo"/></svg><svg width="67" height="16" role="img" aria-label="Ducellent Kitchen"><use href="#fx-word"/></svg></div>
+          <div class="fx-at fx-stop" style="left:15px">Yaba<b>YAB</b>12:30</div>
+          <div class="fx-at fx-road" aria-hidden="true"><svg class="fx-at fx-bike fx-line" viewBox="0 0 31 27" style="stroke-width:2.200"><circle cx="7" cy="22" r="3.200"/><circle cx="26" cy="22" r="3.200"/><path d="M18 5h4l4 13.500M23.500 11 19 22h-8.500M3 18.500c.5-3 3-4.500 6-4.500h7"/><rect x="2.500" y="3.500" width="9" height="7.500" rx="1.500" fill="currentColor"/></svg></div>
+          <div class="fx-at fx-stop" style="right:15px;text-align:right">Lekki<b>LEK</b>12:55</div>
+          <div class="fx-at fx-tear"></div><div class="fx-at fx-notch" style="left:-14px"></div><div class="fx-at fx-notch" style="right:-14px"></div>
+          <svg class="fx-at fx-code" id="fx-code" viewBox="0 0 187 22" aria-hidden="true"></svg>
+          <div class="fx-at fx-beam" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="fx-copy">
+        <span class="fx-ico" style="background:#D2341A"><svg class="fx-line" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"/></svg></span>
+        <h3>City Coverage</h3><p>Get meals delivered hot across Lagos, from Ikeja to Ajah.</p>
+      </div>
+    </article>
+
+    <article class="rv fx-card" style="--i:5">
+      <div class="fx-art" id="fx-bubbles" aria-hidden="true"></div>
+      <div class="fx-copy">
+        <span class="fx-ico" style="background:var(--yel);color:var(--char)"><svg class="fx-line" viewBox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21v-7M17 14c-4-1-3-10 0-11z"/></svg></span>
+        <h3>Cuisines</h3><p>Works with every craving, diet and mealtime.</p>
+      </div>
+    </article>
+  </div>
+</div></section>
+<svg class="edge flip" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 L0 26.8 L23 35.0 L39 38.2 L54 38.2 L72 35.1 L89 27.2 L98 28.4 L110 36.1 L134 37.7 L142 30.4 L163 41.4 L183 46.8 L208 45.2 L223 42.0 L241 38.7 L251 38.1 L270 45.4 L285 45.4 L300 41.0 L323 30.6 L335 29.0 L352 21.7 L370 26.5 L377 31.4 L388 36.1 L403 32.2 L422 31.2 L438 35.4 L447 31.9 L472 28.0 L481 25.2 L489 24.5 L512 34.6 L521 33.2 L527 35.4 L534 33.6 L556 33.7 L568 27.2 L580 34.0 L598 39.7 L613 38.0 L621 42.1 L634 45.4 L654 46.2 L662 46.1 L670 41.2 L694 47.2 L700 41.0 L721 51.0 L735 45.2 L751 51.0 L763 51.0 L779 46.9 L785 38.7 L803 29.3 L825 28.9 L837 32.8 L854 27.8 L872 32.7 L896 32.0 L903 24.7 L911 20.9 L919 15.1 L935 12.0 L951 18.1 L968 13.1 L985 13.9 L1001 16.4 L1020 16.3 L1026 15.7 L1042 20.9 L1063 22.7 L1072 26.6 L1082 29.2 L1096 22.2 L1110 22.7 L1132 23.6 L1152 23.5 L1163 22.3 L1183 22.8 L1196 18.4 L1203 12.0 L1215 20.1 L1238 20.3 L1254 31.4 L1267 32.0 L1275 35.0 L1293 43.3 L1315 42.6 L1339 48.6 L1360 50.0 L1373 51.0 L1380 45.4 L1404 32.5 L1429 31.2 L1440 31.2 L1440 60 Z" fill="var(--paper)"/></svg>
+<script>
+{
+const $=i=>document.getElementById(i);
+
+/* 1: centre x, centre y, tilt, quantity from, quantity to, drift x, drift tilt, photo */
+$('fx-dishes').innerHTML=`<div class="fx-blob" style="left:22px;top:42px;width:176px;height:176px;background:linear-gradient(140deg,#ffd95e,#ffc928)"></div><div class="fx-blob" style="left:174px;top:128px;width:128px;height:128px;background:linear-gradient(140deg,#f4634a,#d2341a);animation-delay:-4s"></div>`+[[186,84,12,2,3,10,4,'plantain'],[126,154,-11,1,2,-12,-4,'jollof'],[188,228,8,3,4,9,-3,'soups']].map(([x,y,r,a,b,mx,mr,p],i)=>
+ `<div class="fx-dish" style="left:${x-86}px;top:${y-38}px;--r:${r}deg;--mx:${mx}px;--mr:${mr}deg;--d:${-i*2}s"><span class="fx-pic"><img loading="lazy" src="img/features/${p}.jpg" alt=""></span><span class="fx-roll">×<i><b>${a}</b><b>${b}</b></i></span><span class="fx-glare"></span></div>`).join('');
+
+/* 2: centre x, centre y, drift x, drift y, photo, zoom %, left %, top % (keeps each face in the uncovered part) */
+$('fx-family').innerHTML=[[166,84,0,-9,'girl',150,-27,-34],[92,158,-9,0,'dad',116,-15,-8],[240,158,9,0,'son',135,-8,-17],[166,234,0,9,'aunt',124,-12,0],[166,158,0,0,'mum',122,-11,-9]].map(([x,y,mx,my,p,w,l,t],i)=>
+ `<div class="fx-face${i==4?' fx-main':''}" style="left:${x}px;top:${y}px;--mx:${mx}px;--my:${my}px;--w:${w}%;--l:${l}%;--t:${t}%;--d:${-i*1.1}s"><span><img src="img/features/${p}.jpg" width="420" height="420" alt=""></span></div>`).join('');
+
+/* 3: decorative QR pattern, fixed seed */
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let d='';
+for(let y=0;y<25;y++)for(let x=0;x<25;x++){
+ const corner=(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16),mid=Math.abs(x-12)<4&&Math.abs(y-12)<4;
+ const on=rnd()>.48;
+ if(!corner&&!mid&&on)d+=`M${x} ${y}h1.030v1.030h-1.030z`;
+}
+const eye=(x,y)=>`<rect x="${x+.5}" y="${y+.5}" width="6" height="6" fill="none" stroke="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#fff"/>`;
+$('fx-qr').innerHTML=`<path d="${d}" fill="#fff"/>${eye(0,0)}${eye(18,0)}${eye(0,18)}<svg x="9.150" y="8.750" width="6.700" height="7.500"><use href="#fx-logo"/></svg>`;
+
+/* 5: barcode */
+let x=0,bars='';
+while(x<185){const w=[1,1.5,2,3,4][rnd()*5|0];bars+=`<rect x="${x}" width="${Math.min(w,187-x)}" height="22" fill="#2c2624"/>`;x+=w+[1,1.5,2,3][rnd()*4|0]}
+$('fx-code').innerHTML=bars;
+
+/* 6: bubbles [centre x, centre y, size, colour, seconds, icon or photo] */
+const icon={
+ chilli:'<svg viewBox="0 0 120 50" style="width:88%;height:88%"><use href="#chili"/></svg>',
+ tomato:'<svg viewBox="0 0 60 60" style="width:100%;height:100%"><use href="#tomato"/></svg>',
+ bowl:'<svg viewBox="0 0 24 24" class="fx-line" style="color:#ffc928"><path d="M3 12h18c0 4.500-3 8-7 8h-4c-4 0-7-3.500-7-8zM8 8.500c-1.500-1.500 1.500-2.500 0-4.500M12 8.500c-1.500-1.500 1.500-2.500 0-4.500M16 8.500c-1.500-1.500 1.500-2.500 0-4.500"/></svg>',
+ fish:'<svg viewBox="0 0 24 24" class="fx-line" style="color:#fff"><path d="M3 12c4-6 11-6.500 15-1l3.500-3.500c-1 3.500-1 5.500 0 9L18 13c-4 5.500-11 5-15-1zM8 11h.01M12 8.500q2 3.500 0 7"/></svg>'};
+$('fx-bubbles').innerHTML=[
+ [36,38,8,'#ffc928',5],[292,42,11,'#ed4024',5],[201,166,8,'#2c2624',4],[60,262,11,'#ffc928',6],[198,274,8,'#ed4024',4],[290,262,9,'#2c2624',5],
+ [164,50,42,'#fff0c4',6,'chilli'],[174,124,30,'#ed4024',7,'tomato'],[41,164,34,'#2c2624',6,'bowl'],[296,176,34,'#ed4024',7,'fish'],
+ [84,90,84,'#fff',6,'efo.jpg'],[242,104,92,'#fff',7,'fish.jpg'],[240,222,72,'#fff',6,'okra.jpg'],[131,208,116,'#fff',8,'egusi.jpg']
+].map(([x,y,s,c,t,k],i)=>{
+ const photo=k?.endsWith('.jpg');
+ return `<div class="fx-dot${photo?' fx-food':k?' fx-spice':''}" style="--x:${x}px;--y:${y}px;--s:${s}px;--c:${c};--t:${t}s;--d:${-i*1.3}s">${photo?`<span><img loading="lazy" src="img/features/${k}" alt=""></span>`:k?icon[k]:''}</div>`}).join('');
+
+/* run the loops only while the section is on screen */
+const fx=$('features');new IntersectionObserver(e=>fx.classList.toggle('on',e[e.length-1].isIntersecting),{rootMargin:'100px'}).observe(fx);
+}
+</script>
+<!-- /Features -->
 <section class="band dlv" id="delivery" style="position:relative;overflow:hidden"><svg class="crack" viewBox="0 0 200 145" style="left:-50px;bottom:10px;transform:rotate(-20deg)" aria-hidden="true"><use href="#crk"/></svg><div class="wrap" style="position:relative;z-index:1">
   <div class="rv">
     <p class="eyebrow">Delivery</p>
@@ -462,7 +694,7 @@ footer .spice{z-index:0}
     <img class="lg on-light" src="img/logo-light.png" alt="Ducellent Kitchen logo"><img class="lg on-dark" src="img/logo-dark.png" alt="Ducellent Kitchen logo">
     <nav class="fnav" aria-label="Footer"><a href="#menu" data-r="menu">Our menu</a><a href="#menu" data-r="menu" data-cat="Soups">Soups</a><a href="#home" data-go="delivery">Delivery areas</a><a href="#home" data-go="more">Party trays</a><a href="#checkout" data-r="checkout">Checkout</a><a href="#home" id="footBag">Your bag</a></nav>
     <p>Homemade Nigerian meals and soups, cooked with love and delivered to your doorstep.</p>
-    <div class="legal">© 2026 Ducellent Kitchen<br><small>Food photos by <a href="https://unsplash.com/@keeshasskitchen?utm_source=ducellent_kitchen&amp;utm_medium=referral" style="color:inherit">Keesha's Kitchen</a>, <a href="https://unsplash.com/@babadudu19?utm_source=ducellent_kitchen&amp;utm_medium=referral" style="color:inherit">Tosan Dudun</a>, <a href="https://unsplash.com/@femoree?utm_source=ducellent_kitchen&amp;utm_medium=referral" style="color:inherit">Femoree</a>, <a href="https://unsplash.com/@e4xtream?utm_source=ducellent_kitchen&amp;utm_medium=referral" style="color:inherit">Emmanuel M</a>, <a href="https://unsplash.com/@valdhy_mbemba?utm_source=ducellent_kitchen&amp;utm_medium=referral" style="color:inherit">Valdhy Mbemba</a>, <a href="https://unsplash.com/@gourmetlenz?utm_source=ducellent_kitchen&amp;utm_medium=referral" style="color:inherit">Gourmet Lenz</a> on <a href="https://unsplash.com/?utm_source=ducellent_kitchen&amp;utm_medium=referral" style="color:inherit">Unsplash</a>.</small></div>
+    <div class="legal">© 2026 Ducellent Kitchen<br><small>Food photos by <a href="https://unsplash.com/@keeshasskitchen?utm_source=ducellent_kitchen&amp;utm_medium=referral" style="color:inherit">Keesha's Kitchen</a>, <a href="https://unsplash.com/@babadudu19?utm_source=ducellent_kitchen&amp;utm_medium=referral" style="color:inherit">Tosan Dudun</a>, <a href="https://unsplash.com/@femoree?utm_source=ducellent_kitchen&amp;utm_medium=referral" style="color:inherit">Femoree</a>, <a href="https://unsplash.com/@e4xtream?utm_source=ducellent_kitchen&amp;utm_medium=referral" style="color:inherit">Emmanuel M</a>, <a href="https://unsplash.com/@valdhy_mbemba?utm_source=ducellent_kitchen&amp;utm_medium=referral" style="color:inherit">Valdhy Mbemba</a>, <a href="https://unsplash.com/@gourmetlenz?utm_source=ducellent_kitchen&amp;utm_medium=referral" style="color:inherit">Gourmet Lenz</a>; portraits by <a href="https://unsplash.com/@lucentstreet?utm_source=ducellent_kitchen&amp;utm_medium=referral" style="color:inherit">Jeff Kweba</a>, <a href="https://unsplash.com/@ko1apo?utm_source=ducellent_kitchen&amp;utm_medium=referral" style="color:inherit">Kolapo Oladapo</a>, <a href="https://unsplash.com/@shattathecreator?utm_source=ducellent_kitchen&amp;utm_medium=referral" style="color:inherit">Olawale Munna</a>, <a href="https://unsplash.com/@jddartphotographer?utm_source=ducellent_kitchen&amp;utm_medium=referral" style="color:inherit">Angelo Casto</a> on <a href="https://unsplash.com/?utm_source=ducellent_kitchen&amp;utm_medium=referral" style="color:inherit">Unsplash</a>.</small></div>
   </div>
 </footer>
 
